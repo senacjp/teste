@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <title>exercicio Tabuada</title>
+    <style>
+        body{font-family: Arial, Helvetica, sans-serif;
+        padding: 20px;
+    }
+    pre{background: #f4f4f4;
+    padding: 8px;}
+    </style>
+</head>
+
+<body>
+    <h2>Exercicio - Gerar Tabuada com a função.</h2>
+    <label>Número: <input type="number" id="num" value="4"></label>
+    <label>Até <input type="number" id="lim" value="12"></label>
+    <button id="gen">Gerar</button>
+    <pre id="saida"></pre>
+
+    <script>
+    function gerarTabuada(n,lim=10) {const res=[];
+        for(let i=1; i<=lim; i++)
+        res.push(`${n} x ${i} = ${n*i}`); return res;
+    }
+    document.getElementById('gen').addEventListener('click', ()=>{
+         const n =parseInt(document.getElementById('num').value) || 0;
+         const lim=parseInt(document.getElementById('lim').value) ||10;
+         document.getElementById('saida') .textContent=gerarTabuada(n,lim) .join('\n');
+    });
+    </script>
+
+</body>
+</html>
